@@ -1,0 +1,33 @@
+### 2026-12-26 18:32:23 $ python3 ~/test40b/repo/packing-40-unit-squares/check.py sample 2 --seed 40 --work ~/test40b/W --settings ~/test40/S.json
+[     0 s] Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[     0 s] general part: statement, packing, marks, correctness of the search
+[     1 s] proved with the usual axioms only: Packing40.least_if_checked
+[     1 s] proved with the usual axioms only: Packing40.fits_iff
+[     1 s] proved with the usual axioms only: Packing40.fits_gobel
+[     1 s] proved with the usual axioms only: Gobel.Wide.ten_bound
+[     1 s] proved with the usual axioms only: Sq29.Global.assign
+[     1 s] proved with the usual axioms only: Sq29.Forty.settled
+[     1 s] proved with the usual axioms only: Sq29.Forty.boxed
+[     1 s] proved with the usual axioms only: Sq29.Forty.avoid_sound
+[     1 s] the four classes of the known packing are settled
+[     4 s] large computation: 2 of 2641 modules, seed 40
+[     4 s] 2 to compute now, 0 were computed here before
+[    88 s] Runs.B3669 accepted, 84 s, 1 of 2
+[   155 s] Runs.B0726 accepted, 151 s, 2 of 2
+[   155 s] Lean accepts 2 of 2. Byte for byte the recorded files: 2 of 2 
+[   194 s] Packing40.squares_in_squares_40: 2649 axioms, exactly the 3 usual ones, 2641 modules, 4 known classes and the test of the sets
+[   194 s] PASSED (sample). 2 modules were computed now. 2639 are taken from the record and were not computed again.
+### exit code 0, 195 s, largest single process 2981008 KB
+### 2026-12-26 18:35:38 $ python3 ~/test40b/repo/packing-40-unit-squares/kernel.py ~/test40b/W
+[     0 s] 2812 modules under Main40, exactly those of this proof, made from the present sources, unchanged since `check.py sample`
+[  2035 s] leanchecker replayed and accepts 2812 of 2812 modules
+[  2041 s] leanchecker accepts the true test theorem and refuses the false one:  replaying declaration 'Packing40.False40': (kernel) declaration type mismatch, 'Packing40.False40' has type IsLeast { Mem := fun L => Packing40.Fits L } (instHAdd.hAdd 4 (instHMul.hMul 2 (Real.sqrt 2))) but it is expected to have type IsLeast { Mem := fun L => Packing40.Fits L } (instHAdd.hAdd 4 (instHMul.hMul 2 (Real.sqrt 3)))
+[  2048 s] export of Packing40.squares_in_squares_40: 183629703 bytes, 36408 declarations, its 2649 axioms are exactly those of results/axioms.txt
+[  2163 s] nanoda accepts Packing40.squares_in_squares_40: Checked 36408 declarations with no typechecker errors, 1 pretty printer errors: [ "Unable to print axioms", ]
+[  2164 s] nanoda refuses the main theorem without one permitted axiom: Error: export file declares unpermitted axiom "Sq29.Forty.run3956._native.native_decide.ax_1_1" run with `-h` or `--help` for help
+[  2171 s] export of Packing40.True40: 183629886 bytes, 36409 declarations, its 2649 axioms are exactly those of results/axioms.txt
+[  2282 s] nanoda accepts the true test theorem: Checked 36409 declarations with no typechecker errors, 1 pretty printer errors: [ "Unable to print axioms", ]
+[  2288 s] export of Packing40.False40: 183630085 bytes, 36409 declarations, its 2649 axioms are exactly those of results/axioms.txt
+[  2401 s] nanoda refuses the false theorem, the types are not equal: thread 'main' (551285) panicked at src/tc.rs:955:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[  2401 s] PASSED: leanchecker and nanoda 
+### exit code 0, 2402 s, largest single process 3719868 KB
