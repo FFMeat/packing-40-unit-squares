@@ -1,0 +1,27 @@
+python3 uniqueness/check.py WORK kernels
+macOS (ARM), Lean 4.36.0, 29 December 2026. WORK was made by: check.py sample 4 --seed uniq40-20261229 --jobs 1 --general 1
+
+[     1 s] the 2812 modules of the first theorem are there and unchanged. 2637 of them were taken from the record
+[     4 s] End40 accepted: Gobel.Equality.upright_or_paid (3 axioms), Gobel.Equality.alternative (3 axioms)
+[     6 s] Line40 accepted: Gobel.Equality.lock_row (3 axioms), Gobel.Equality.ten (3 axioms)
+[     9 s] Frames40 accepted: Gobel.Equality.Free.turn (3 axioms), Gobel.Equality.Free.flip (3 axioms)
+[    11 s] Metric40 accepted: Gobel.Equality.gap (3 axioms), Gobel.Equality.disk_inner (3 axioms)
+[    14 s] Edges40 accepted: Gobel.Equality.wall_avoid (3 axioms), Gobel.Equality.band_avoid (3 axioms)
+[    20 s] Zones40 accepted: Gobel.Equality.to_corner (3 axioms), Gobel.Equality.classify (3 axioms)
+[    22 s] Count40 accepted: Gobel.Equality.full (3 axioms), Gobel.Equality.outer_exists (3 axioms), Gobel.Equality.quadrants (3 axioms)
+[    25 s] Core40 accepted: Gobel.Equality.inner_sliver (3 axioms), Gobel.Equality.seam_exact (3 axioms)
+[    28 s] West40 accepted: Gobel.Equality.no_outward (3 axioms), Gobel.Equality.tight (3 axioms)
+[    30 s] Four40 accepted: FourPoints.sharp (3 axioms), FourPoints.unit (3 axioms), FourPoints.attain (3 axioms)
+[    33 s] Inside40 accepted: Gobel.Equality.inner_pair (3 axioms), Gobel.Equality.no_inward (3 axioms), Gobel.Equality.outside_exact (3 axioms)
+[    35 s] Touch40 accepted: Touch.by_centres (3 axioms), Touch.nearest (3 axioms), Touch.minimum (3 axioms), Touch.attainable (3 axioms), Touch.unit_contact (3 axioms)
+[    38 s] Recover40 accepted: Gobel.Equality.every (3 axioms), Gobel.Equality.rigidity_of_supply (3 axioms)
+[    40 s] Expose40 accepted: Sq29.Forty.keep_centres (3 axioms), Sq29.Forty.retain_indices (3 axioms), Sq29.Forty.supply_if (3 axioms)
+[    43 s] Complete40 accepted: Gobel.Equality.windows (2649 axioms), Gobel.Equality.depth_bound (3 axioms), Gobel.Equality.least_from_supply (2649 axioms), Gobel.Equality.rigidity (2649 axioms), Packing40.eq_gobel (2649 axioms), Packing40.unique (2649 axioms)
+[    46 s] Consumer40 accepted: CheckForty.minimum_and_uniqueness (2649 axioms)
+[    46 s] PASSED. Lean accepts the 16 files. CheckForty.minimum_and_uniqueness has exactly the 2649 axioms of results/axioms.txt.
+[   167 s] leanchecker replays and accepts the 16 files and the true test theorem, and refuses the false one: leanchecker found a problem in FalseUnique replaying FalseUnique uncaught exception: while replaying declaration 'CheckForty.FalseUnique': (kernel) declaration type mismatch, 'CheckForty.FalseUnique' 
+[   286 s] nanoda accepts CheckForty.minimum_and_uniqueness with all 36745 declarations below it, its axioms are those of results/axioms.txt
+[   287 s] nanoda refuses the theorem without one permitted axiom: Error: export file declares unpermitted axiom "Sq29.Forty.run3956._native.native_decide.ax_1_1" run with `-h` or `--help` for help
+[   412 s] nanoda accepts CheckForty.TrueUnique with all 36746 declarations below it, its axioms are those of results/axioms.txt
+[   544 s] nanoda refuses the false theorem, the types are not equal: thread 'main' (98327927) panicked at src/tc.rs:955:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[   544 s] PASSED: leanchecker and nanoda

@@ -4,7 +4,7 @@ A proof in Lean 4 that the least side is
 
 $$s(40)=4+2\sqrt2=6.8284271\ldots$$
 
-Each unit square may be moved and turned freely. The squares may touch, their interiors must be disjoint. The packing was found by [F. Göbel in 1979](https://squaremath.org/cases/40.html). New here is that no smaller square is possible.
+Each unit square may be moved and turned freely. The squares may touch, their interiors must be disjoint. The packing was found by [F. Göbel in 1979](https://squaremath.org/cases/40.html). New here is that no smaller square is possible, and, since version 1.1, that this packing is the only one.
 
 ![The packing of 40 unit squares](figures/packing.svg)
 
@@ -32,11 +32,23 @@ def Fits (L : ℝ) : Prop :=
 
 There is no `sorry`, no additional axiom written into the sources and no hypothesis left. [PROOF.md](PROOF.md) explains the argument for readers.
 
+## The packing is the only one
+
+If 40 unit squares with disjoint interiors lie in a square of side $4+2\sqrt2$, they are the 40 squares of Göbel's packing. Only the numbering can differ:
+
+```lean
+theorem Packing40.unique {o o' : Fin 40 → ℝ × ℝ} {θ θ' : Fin 40 → ℝ}
+    (p : Arrangement o θ) (q : Arrangement o' θ') :
+    ∃ f : Fin 40 ≃ Fin 40, ∀ i, square (o i) (θ i) = square (o' (f i)) (θ' (f i))
+```
+
+`Arrangement o θ` says that the squares `square (o i) (θ i)` lie in `board (4+2*Real.sqrt 2)` and that their interiors are disjoint in pairs, as in `Fits`. The proof uses the large search of the first theorem and needs no new computation. [uniqueness/](uniqueness/) contains it, in words and in Lean.
+
 ## What has to be trusted
 
 The theorem depends on 2,649 axioms, listed in [results/axioms.txt](results/axioms.txt). Three are the usual ones of Lean (`propext`, `Classical.choice`, `Quot.sound`). The other 2,646 come from `native_decide`: each says that one closed yes-or-no computation returned `true`. 2,641 belong to the large search, 4 to the known packing, 1 to the test that no case is missing. **So the proof trusts the compiler of Lean and the computer that ran it, not only the kernel.** Everything else, including the correctness of the search program and the packing itself, is proved with the three usual axioms only.
 
-What is not claimed: that the packing is the only one of this side. No one outside this project has reviewed the proof yet.
+The theorem that the packing is the only one depends on exactly the same axioms. No one outside this project has reviewed the proofs yet.
 
 ## Check it
 
@@ -59,7 +71,7 @@ python3 check.py quick
 
 After a stop `quick` and `full` go on with the same command. This trusts the compiled files and the notes in the work folder. To compute everything again, take a new folder with `--work`. `sample` draws new modules with every call, unless `--seed` names the sample. It does not check the modules again that it takes from the archive. Only `full` computes everything: next to each compiled file a note says from what it was made and whether it was computed there, and `full` computes all others itself, also in a folder that `sample` has used (`--work`).
 
-After `sample` or `full` two more checks can be run on the result, `python3 kernel.py work/sample` (or `work/full`). They are described in [results/README.md](results/README.md), with the records of all runs. The large search was computed twice completely, with the same 2,641 files byte for byte. Both runs were started with a separate script. The command `full` has not yet computed the whole search itself. It was tested to its end with the files of the second run put in place of the large search.
+After `sample` or `full` two more checks can be run on the result, `python3 kernel.py work/sample` (or `work/full`). They are described in [results/README.md](results/README.md), with the records of all runs. `python3 uniqueness/check.py work/sample` checks that the packing is the only one, see [uniqueness/README.md](uniqueness/README.md#check-it). The large search was computed twice completely, with the same 2,641 files byte for byte. Both runs were started with a separate script. The command `full` has not yet computed the whole search itself. It was tested to its end with the files of the second run put in place of the large search.
 
 ## Files
 
@@ -67,6 +79,7 @@ After `sample` or `full` two more checks can be run on the result, `python3 kern
 | --- | --- |
 | [PROOF.md](PROOF.md) | the proof in words and pictures |
 | [lean/](lean/) | the Lean sources, see [lean/README.md](lean/README.md) |
+| [uniqueness/](uniqueness/) | the proof that the packing is the only one, its Lean sources and its check |
 | [lean/groups/groups.txt](lean/groups/groups.txt) | the input of the large search. Not trusted, Lean checks that it is complete |
 | [check.py](check.py), [kernel.py](kernel.py) | start Lean and compare the results |
 | [generate.py](generate.py) | writes the modules of the large search and the last step from the list of groups |

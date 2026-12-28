@@ -4,9 +4,9 @@ title: "The smallest square that holds 40 unit squares: a proof in Lean 4"
 type: software
 authors:
   - name: "FFMeat"
-version: 1.0.0
+version: 1.1.0
 license: MIT
-abstract: "A Lean 4 proof that 4+2*sqrt(2) is the least side of a square that holds 40 unit squares with disjoint interiors, each moved and turned freely. The packing is by F. Göbel (1979)."
+abstract: "A Lean 4 proof that 4+2*sqrt(2) is the least side of a square that holds 40 unit squares with disjoint interiors, each moved and turned freely, and that the packing by F. Göbel (1979) is the only one of this side."
 keywords:
   - "packing unit squares in a square"
   - "Lean 4"

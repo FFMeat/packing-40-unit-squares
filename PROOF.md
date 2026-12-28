@@ -86,5 +86,5 @@ Let $L\le6.82843$. The five unused marks form one of the 1,221,759 sets. By `non
 ## 7. Remarks
 
 - **Where geometry is needed.** All other cases closed in the search alone. Only the four sets of marks that are left need the theorem on ten tiles.
-- **Uniqueness is not part of this proof.** It shows that a packing of side $4+2\sqrt2$ belongs to one of the four cases, not that it is Göbel's.
+- **Uniqueness.** This proof shows that a packing of side $4+2\sqrt2$ belongs to one of the four cases, and so has centres in the ten boxes. That it is Göbel's packing is proved from there in [uniqueness/](uniqueness/README.md).
 - **The size of the search.** 51,462 of the 54,235 groups close within 31 nodes of the search tree, all of them within 4,095.

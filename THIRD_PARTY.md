@@ -12,7 +12,7 @@ As far as known, this repository contains no code of other projects. It uses:
 
 The compiled files in [results/](results/) were made by Lean from the sources here.
 
-A comparison with the program files of the seven repositories linked below (12 equal words or signs in a row) found only ordinary phrases of the languages and lists of consecutive numbers. The repository on 38 squares was read in part. Such a comparison can not prove where code comes from.
+A comparison of version 1.0 with the program files of the seven repositories linked below (12 equal words or signs in a row) found only ordinary phrases of the languages and lists of consecutive numbers. The repository on 38 squares was read in part. Such a comparison can not prove where code comes from.
 
 ## Ideas
 
