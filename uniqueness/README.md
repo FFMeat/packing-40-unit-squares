@@ -1,10 +1,10 @@
 # The packing of 40 unit squares is the only one
 
-Let $S=4+2\sqrt2$, the least side of a square that holds 40 unit squares.
+Let $L_0=4+2\sqrt2$, the least side of a square that holds 40 unit squares.
 
-**Theorem** (`CheckForty.minimum_and_uniqueness`, `Packing40.eq_gobel`). *If 40 unit squares with disjoint interiors lie in a square of side $S$, they are the 40 squares of Göbel's packing.*
+**Theorem** (`CheckForty.minimum_and_uniqueness`, `Packing40.eq_gobel`). If 40 unit squares with disjoint interiors lie in a square of side $L_0$, they are the 40 squares of Göbel's packing.
 
-So two packings of side $S$ always consist of the same 40 sets, only the numbering can differ. A turned or reflected packing is no exception, since Göbel's packing has all symmetries of the large square. In Lean ([lean/Consumer40.lean](lean/Consumer40.lean), written only with notions of Mathlib):
+So two packings of side $L_0$ always consist of the same 40 sets, only the numbering can differ. A turned or reflected packing is no exception, since Göbel's packing has all symmetries of the large square. In Lean ([lean/Consumer40.lean](lean/Consumer40.lean), written only with notions of Mathlib):
 
 ```lean
 theorem minimum_and_uniqueness :
@@ -21,9 +21,9 @@ This goes on where [the first proof](../PROOF.md) ends and uses its words: the *
 
 ### 1. Ten boxes become 32
 
-No new computation is needed. The search of the first proof holds for every side up to 6.82843, and $S=6.828427\ldots$ is smaller. It says: in every packing of side $S$ each of the ten boxes of side 1/10 contains the centre of a tile (`windows`).
+No new computation is needed. The search of the first proof holds for every side up to 6.82843, and $L_0=6.828427\ldots$ is smaller. It says: in every packing of side $L_0$ each of the ten boxes of side 1/10 contains the centre of a tile (`windows`).
 
-A quarter turn or a reflection of the board makes another packing of side $S$, for which the same holds. So the images of the ten boxes contain centres too. Together these are 32 boxes, 20 at the walls and 12 around the edge of the tilted block. The centres of two tiles are at least 1 apart (`gap`), so each box contains only one.
+A quarter turn or a reflection of the board makes another packing of side $L_0$, for which the same holds. So the images of the ten boxes contain centres too. Together these are 32 boxes, 20 at the walls and 12 around the edge of the tilted block. The centres of two tiles are at least 1 apart (`gap`), so each box contains only one.
 
 ![The 32 boxes, the area that their tiles cover, and the eight places that are left](../figures/uniqueness.svg)
 
@@ -31,7 +31,7 @@ A quarter turn or a reflection of the board makes another packing of side $S$, f
 
 ### 2. The line of length four has no slack
 
-Take the line from $P=(3,1)$ to $R=(S-1,S-3)$ from section 5 of the first proof, now on the board of side $S$ itself. Its length is exactly 4. The estimates used there remain true with $\le$ in place of $<$. The upper right corner of the third bottom tile is $P$ or lies strictly beyond $P$ (`upright_or_paid`), and the same holds at $R$. Between them lie four chords of length at least 1. So everything must be exact (`lock_row`, `ten`):
+Take the line from $P=(3,1)$ to $R=(L_0-1,L_0-3)$ from section 5 of the first proof, now on the board of side $L_0$ itself. Its length is exactly 4. The estimates used there remain true with $\le$ in place of $<$. The upper right corner of the third bottom tile is $P$ or lies strictly beyond $P$ (`upright_or_paid`), and the same holds at $R$. Between them lie four chords of length at least 1. So everything must be exact (`lock_row`, `ten`):
 
 - The four tilted tiles stand at exactly 45°, and their positions *along* the line are exact.
 - The three bottom tiles are upright, with centres at $x=\frac12,\frac32,\frac52$. The third one also has the exact height $\frac12$.

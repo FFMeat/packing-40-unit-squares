@@ -37,7 +37,7 @@ For each mark in $S$ and each of a number of intervals of angles, keep a polygon
 
 All angles are real and all centres are real. The integers only describe regions that are a little too large. A successful search therefore excludes every real position (`Sq29.Forty.settled`):
 
-> *If the search closes for $S$, then in no packing with $L\le6.82843$ are all marks of $S$ owned.*
+> If the search closes for $S$, then in no packing with $L\le6.82843$ are all marks of $S$ owned.
 
 That the search has this meaning is proved in Lean with the usual axioms, for every input. Only its *running* uses `native_decide`. An unsuccessful search says nothing.
 
@@ -67,9 +67,9 @@ The four exceptions are the ones of the figure above: 19, 22, 25 and one of 15, 
 
 Here the search ends in one of two ways (`Sq29.Forty.boxed`). Either a tile has no place left, or the regions have become so small that **each of ten small boxes contains the centre of a tile.** The boxes have side 1/10 and sit at the ten centres of the figure. Nothing is known about the angles, nor about the other 30 tiles. In this situation the bound follows from geometry, without computation:
 
-**Theorem** (`Gobel.Wide.ten_bound`). *If each of the ten boxes contains the centre of a tile, then $L\ge4+2\sqrt2$.*
+**Theorem** (`Gobel.Wide.ten_bound`). If each of the ten boxes contains the centre of a tile, then $L\ge4+2\sqrt2$.
 
-*Idea.* Fix the frame of the board of side $L_*=4+2\sqrt2$ with the same centre and count coordinates from its lower left corner. Let $P=(3,1)$ and $R=(L_*-1,L_*-3)$. The line from $P$ to $R$ runs at 45° and has length $\sqrt2\,(L_*-4)=4$. Suppose $L<L_*$, so all four walls have moved inwards.
+*Idea.* Fix the frame of the board of side $L_0=4+2\sqrt2$ with the same centre and count coordinates from its lower left corner. Let $P=(3,1)$ and $R=(L_0-1,L_0-3)$. The line from $P$ to $R$ runs at 45° and has length $\sqrt2(L_0-4)=4$. Suppose $L<L_0$, so all four walls have moved inwards.
 
 1. **Four chords.** The line crosses each of the four tilted tiles through two opposite sides. Such a chord has length $1/\cos\alpha\ge1$, where $\alpha$ is the angle between the tile and the line. The chords do not overlap. So from the first entry to the last exit it is at least 4.
 2. **The first entry comes after $P$.** Look at the three tiles in the bottom row. A horizontal line through them also has three chords of length at least one, and it starts at a wall that has moved to the right. So the third tile reaches past $x=3$. If it is turned a little, its upper right corner may lose some width, but then it gains height, and the exchange is always favourable in the direction that matters. So this corner lies strictly beyond $P$ as seen from the first tilted tile. It can not lie inside that tile, so that tile begins strictly after $P$.
